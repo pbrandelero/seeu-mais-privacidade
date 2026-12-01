@@ -1,9 +1,9 @@
 # Política de Privacidade — SEEU+
 
-*Última atualização: 30 de novembro de 2026 · versão 1.5.12*
+*Última atualização: 1º de dezembro de 2026 · versão 1.5.12 (Chrome e Firefox)*
 
-O SEEU+ é uma extensão de navegador que acrescenta atalhos e leituras
-automáticas sobre sistemas que você já acessa com o seu próprio login: SEEU,
+O SEEU+ é uma extensão de navegador — para Chrome (e Edge) e para
+Firefox — que acrescenta atalhos e leituras automáticas sobre sistemas que você já acessa com o seu próprio login: SEEU,
 BNMP 3.0 e SIPE.
 
 ## Resumo
@@ -50,7 +50,9 @@ que os links dela acionam, de uma lista fechada e com cada argumento
 conferido; e `system.display`, para saber quantos
 monitores há e onde fica cada um, e assim abrir a janela do "Navegar" e os
 PDFs dos autos no outro monitor. Ela lê só a posição e o tamanho dos
-monitores — nada do que está na tela deles.
+monitores — nada do que está na tela deles. **No Firefox**, que não tem
+essa permissão, ela não é pedida: o Navegar e os PDFs abrem numa aba nova
+ao lado dos autos.
 
 ## O que ela faz por conta própria
 
@@ -524,8 +526,23 @@ que ele traz e gravando só o que você marcar — parte por parte, ou modelo
 por modelo e preferência por preferência. **Nenhum dado de processo vai no arquivo**, e ele só sai desta máquina
 se você o levar.
 
-**Nada disso sai da máquina.** A sincronização de contas do Chrome não é usada
-nesta versão.
+**Nada disso sai da máquina.** A sincronização de contas do Chrome e a do
+Firefox não são usadas nesta versão.
+
+## De onde vêm as atualizações
+
+No **Chrome**, da Chrome Web Store, pelo próprio Chrome.
+
+No **Firefox**, o pacote é assinado pela Mozilla e publicado em
+`pbrandelero.github.io/seeu-mais-firefox`. O próprio Firefox consulta ali,
+cerca de uma vez por dia, um arquivo com a lista de versões e, havendo
+versão nova, baixa o pacote — como faz com as extensões da loja dele. Quem
+consulta é o navegador, não a extensão, e a consulta não leva dado de
+processo, de parte nem de uso; o GitHub, como qualquer site, recebe o
+endereço de internet de quem consulta.
+
+Nos dois casos, a extensão em si continua sem fazer requisição para fora
+dos sistemas oficiais.
 
 ## Quem tem acesso
 
