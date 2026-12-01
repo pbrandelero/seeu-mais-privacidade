@@ -1,6 +1,6 @@
 # Política de Privacidade — SEEU+
 
-*Última atualização: 17 de novembro de 2026 · versão 1.5.11*
+*Última atualização: 30 de novembro de 2026 · versão 1.5.12*
 
 O SEEU+ é uma extensão de navegador que acrescenta atalhos e leituras
 automáticas sobre sistemas que você já acessa com o seu próprio login: SEEU,
@@ -45,9 +45,9 @@ qualquer outra página, o código não é sequer carregado.
 **Ela não tem acesso ao seu histórico de navegação, aos seus favoritos nem ao
 conteúdo de outras abas.** As permissões que ela pede são três: `storage`,
 para guardar as suas preferências e as leituras já feitas; `scripting`, para
-reinjetar os próprios scripts em abas já abertas depois de uma atualização e
-para acionar, na página do SEEU, funções que a própria página define — as
-mesmas que os links dela acionam; e `system.display`, para saber quantos
+acionar, na página do SEEU, funções que a própria página define — as mesmas
+que os links dela acionam, de uma lista fechada e com cada argumento
+conferido; e `system.display`, para saber quantos
 monitores há e onde fica cada um, e assim abrir a janela do "Navegar" e os
 PDFs dos autos no outro monitor. Ela lê só a posição e o tamanho dos
 monitores — nada do que está na tela deles.
@@ -62,7 +62,7 @@ Estas ações acontecem sem você pedir, e todas dentro dos sistemas oficiais:
   por 8 horas**, e volta assim que um status aparecer; o ícone, clicado
   por você, continua funcionando;
 - ela **lê no cabeçalho do SEEU o tipo de perfil e a atribuição** em uso —
-  se é de advogado ou da Defensoria, e se a atribuição é de vara (analista,
+  se é de advocacia ou da Defensoria, e se a atribuição é de vara (analista,
   técnico, juiz…). A consulta automática ao BNMP só acontece nas
   atribuições de vara, ou numa que já trouxe o status por um clique seu. Nesses perfis, os recursos que agem como
   cartório ou consultam sistemas externos sozinhos **não ligam** — eles
@@ -144,6 +144,10 @@ Estas ações acontecem sem você pedir, e todas dentro dos sistemas oficiais:
   consultar. A extensão **não responde** ao pedido de permissão do navegador:
   esse é seu, e é ele que decide se a sua localização é compartilhada. Abrindo
   o SIPE numa aba comum, ela não toca nesse botão;
+- parando o mouse no assunto de um lembrete da capa, ela **abre a tela
+  daquele lembrete** no SEEU — o mesmo endereço do link do assunto, só para
+  leitura — e mostra o texto dele numa dica. Nada é clicado; o texto fica só
+  na memória da página, por dois minutos, e não é gravado;
 - na lista de peças do BNMP, **troca o tamanho da página para o maior** que a
   própria tela oferece (hoje, 50 por página), quando há mais peças do que
   cabem na página — e refaz, até três vezes, se o BNMP a devolver ao padrão
@@ -173,7 +177,7 @@ com todas as letras.
   aba, aciona o "Anexar … à Movimentação" daquele relatório e aperta o botão
   dele na janela — e **para com o relatório aberto, sem assinar**, como no
   RESPE, com o mesmo destino ao fechar a janela;
-- **incluir um endereço novo do sentenciado**: a casinha ao lado da data de
+- **incluir um endereço novo da parte**: a casinha ao lado da data de
   nascimento abre a ficha da parte numa janela sobre a capa, aperta o
   "Alterar" do endereço e o "Novo Endereço" — e **para no cadastro em
   branco**. Preencher e salvar são com você; depois do seu Salvar, a
@@ -225,20 +229,21 @@ um documento até a assinatura, a sexta finaliza a conclusão retornada, a
 sétima cria ou adia um lembrete, a oitava seleciona como atual o endereço
 que você acabou de cadastrar, a nona salva a Observação do processo que
 você escreveu, a décima troca o juiz da execução, a décima primeira inclui
-ou remove um assunto secundário e a décima segunda troca o nível de sigilo
-do processo.**
+ou remove um assunto secundário, a décima segunda troca o nível de sigilo
+do processo e a décima terceira bloqueia ou desbloqueia, de uma vez, os
+processos de uma lista com cadeado.**
 
 A primeira é a **habilitação de advogado**. Depois que VOCÊ escolhe o advogado
-na tela "Seleção de Advogado", a extensão marca a caixa do executado e
+na tela "Seleção de Advogado", a extensão marca a caixa da parte executada e
 **salva** — que é o que se faria à mão, sempre igual, todas as vezes.
 
 A segunda é a **habilitação da Defensoria quando o último advogado sai**.
 Quando VOCÊ remove o último advogado do processo e fecha a janela, a extensão
-abre a tela de Habilitar/Desabilitar Defensoria, marca a caixa do executado e
+abre a tela de Habilitar/Desabilitar Defensoria, marca a caixa da parte executada e
 **salva** — e avisa na tela que fez isso. Ela confere duas vezes antes: pelo
 campo Advogados/Defensoria da capa, e pelo aviso que o próprio SEEU mostra ao
 lado da parte quando ainda há advogado habilitado. Havendo qualquer sinal de
-advogado, ou mais de um executado, ela não marca nada e diz por quê.
+advogado, ou mais de uma parte executada, ela não marca nada e diz por quê.
 
 As duas foram pedidas assim por quem usa, e o critério que as sustenta é o
 mesmo: **se desfazem na mesma tela**, desmarcando e salvando. E as duas
@@ -277,7 +282,7 @@ ali, nada é assinado. Se o SEEU recusar qualquer passo (um campo
 obrigatório em branco, por exemplo), ela para e repete a mensagem dele. Na
 juntada sem o Tipo Movimento escolhido, ela para antes do "Assinar". Na
 minuta, o botão se chama **Salvar e concluir** e o caminho termina no
-"Concluir" — quem assina é o magistrado, e ali ela nunca aperta "Assinar".
+"Concluir" — quem assina é o juízo, e ali ela nunca aperta "Assinar".
 Para saber se o editor veio de uma minuta, ela anota, no clique em "Digitar
 Texto", só isso: minuta ou não. Ao lado dele há o **Continuar e salvar**,
 que faz só os dois primeiros passos — "Continuar" e o "Salvar" da prévia — e
@@ -329,7 +334,7 @@ Salvar — o texto vai como o SEEU o mandou. Antes, confere pelo campo
 "Processo" da tela que o lembrete é deste processo; depois, que o SEEU gravou
 o que você escolheu, e só então recarrega a tela.
 
-A oitava é o **endereço novo do sentenciado**, pela casinha ao lado da data
+A oitava é o **endereço novo da parte**, pela casinha ao lado da data
 de nascimento. A janela abre no cadastro em branco; **quem preenche e salva
 é você** — a extensão não escreve campo nenhum. Depois que VOCÊ salva, ela
 lê na tela de "Endereço cadastrado com sucesso" o logradouro e o CEP que
@@ -390,6 +395,22 @@ ficou, e só então muda a capa. **É gravação feita fora da tela.** Nada é
 guardado. Desfaz-se escolhendo o nível anterior. O recurso pode ser
 desligado no ícone da extensão.
 
+A décima terceira é o **bloquear e desbloquear todos**, nas listas do SEEU
+que têm o cadeado (Análise de Juntadas, Retorno da Conclusão e as demais).
+No alto da coluna do cadeado ficam dois botões: quando VOCÊ aperta o
+fechado, a extensão clica, um por um, no cadeado de cada processo **livre**
+daquela página da lista; o aberto faz o mesmo com os bloqueados **por
+você**. É o clique que você daria em cada cadeado, e cada um é gravado pelo
+SEEU. O bloqueio feito por outra pessoa nunca é tocado. Desfaz-se com o
+outro botão. Nada é guardado. O recurso pode ser desligado no ícone da
+extensão.
+
+O **preenchimento da decisão do incidente** não é exceção: no formulário
+do incidente, com "Concedido Juiz" em Sim ou Não, a extensão põe a data de
+hoje na Data de Decisão e escolhe na lista o juiz da execução — só em campo
+vazio, e o juiz só se a leitura da capa estiver em dia — e **para ali**.
+Quem confere e salva é você.
+
 O menu **Ordenar Cumprimentos**, na barra dos autos, não é exceção: ele
 abre o Ordenar Cumprimentos do SEEU com o tipo que você escolheu já no
 seletor e "Necessita Retorno" marcado "Não" — só quando nenhuma das duas
@@ -409,12 +430,12 @@ máquina:
 |---|---|
 | Preferências: quais recursos ficam ligados | Lembrar a sua configuração |
 | Regime, as duas data-base (a da progressão e a do livramento), livramento condicional (com a data do deferimento) e previsão de prescrição já lidos, por processo | Mostrar na capa sem repetir a consulta a cada abertura |
-| CPF, RJI e data de nascimento já vistos, por processo | Evitar nova visita à ficha da parte |
+| CPF, RJI, data de nascimento, nome da parte e nome da mãe já vistos, por processo (os 400 processos mais recentes) | Evitar nova visita à ficha da parte; os nomes servem à consulta do SIPE por nome |
 | Resultado da última leitura da ficha da parte, por processo — quando foi e o que aconteceu (lida, demorou, não abriu) | Não repetir cedo demais uma leitura que falhou, e explicar a falha; não contém dado da parte |
 | Número de cada processo criminal e se a guia é provisória ou definitiva, com a data da leitura | Mostrar na aba Processos Criminais sem abrir a página de cada processo a cada vez |
 | Observações de cada pena ativa e frações de cada desmembramento lido, pelo rótulo do nó na árvore (processo, processo criminal, pena), com a data da leitura | Mostrar na aba Processos Criminais — as Observações abaixo da pena, as frações ao passar o mouse — sem abrir a página de cada pena a cada vez |
 | Número do processo e o horário em que uma página de pena ou desmembramento dele foi aberta ou salva (só dos últimos dois dias) | Saber que as frações e Observações guardadas daquele processo podem ter mudado, e relê-las |
-| Quantos outros processos de Execução da Pena o apenado tem, por processo, com a data da leitura | Realçar a aba Outros Processos do Apenado sem abri-la a cada visita |
+| Quantos outros processos de Execução da Pena a pessoa apenada tem, por processo, com a data da leitura | Realçar a aba Outros Processos do Apenado sem abri-la a cada visita |
 | Nome do juiz da execução, por processo, com a data da leitura | Mostrá-lo ao lado do Juízo em todas as abas do processo — ele só aparece na aba Informações Gerais |
 | Agrupador da conclusão, sequência e título do movimento de conclusão e o texto da pendência, por processo, com a data da leitura (só do último dia) | Mostrá-los ao lado da pendência "Conclusão" sem reabrir a pré-análise a cada troca de aba |
 | Texto da Observação do processo (o de Informações Gerais), por processo, com a data da leitura (só do último dia) | Mostrá-lo no cabeçalho em todas as abas — ele só aparece na aba Informações Gerais |
@@ -431,6 +452,15 @@ máquina:
 | As preferências que você memoriza nos formulários do SEEU — por tela (juntada, dados do cumprimento e da conclusão, audiência, instaurar incidente, Ordenar Cumprimentos, Enviar Concluso, Intimar Partes, Realizar Remessa), com o nome que você der: as escolhas (listas, opções, caixas e campos de busca como Tipo Movimento), o texto da Descrição do documento e os prazos em dias. No Ordenar Cumprimentos, no Intimar Partes e no Realizar Remessa, também os demais textos da tela que você preencheu (como Orientações/Observações) e as partes marcadas — guardadas só pela **posição** na lista (a primeira, a segunda…), nunca pelo nome ou número da parte. Nunca datas | Preencher a tela de novo num clique; nada é salvo nem enviado pela extensão |
 | Lista dos recursos da própria extensão | Montar a tela do ícone; não é dado de processo |
 | Quais gavetas da tela do ícone você deixou abertas | Reabri-las do mesmo jeito; não é dado de processo |
+
+**Prazo de 30 dias.** Tudo o que está guardado por processo — os dados da
+parte, o local de prisão, o identificador do BNMP, o juiz, o regime, as
+guias, as penas e as demais leituras acima — é apagado sozinho 30 dias
+depois da última vez em que aquele processo foi lido ou gravado. Voltando a
+ele, a extensão lê de novo no sistema, como na primeira visita. Uma consulta
+ao BNMP ou ao SIPE que tenha ficado pendente segue o mesmo prazo. A faxina
+roda ao abrir o navegador e enquanto você usa os sistemas, no máximo uma vez
+a cada seis horas.
 
 Quando uma nova leitura mostra que uma informação deixou de existir no sistema
 — uma previsão de prescrição apagada, por exemplo —, o que estava guardado é
@@ -451,7 +481,7 @@ interna das que foram marcadas, o endereço do processo para voltar a ele, em
 que passo isso está e a aba para onde voltar depois; a Defensoria a habilitar, quando o
 último advogado sai; o atalho de advogados ou de
 Defensoria pedido; a escolha de advogado anotada; o lembrete em desativação;
-a ficha do BNMP a abrir depois do login; o tipo de perfil reconhecido no cabeçalho, quando é de advogado ou da Defensoria; o cumprimento para expedir que se pediu para analisar ou remover — número do processo, o nome do item na capa, em que passo está e o endereço dos autos para voltar; o tipo de cumprimento escolhido no menu Ordenar Cumprimentos, até a janela abrir; o passo do "Finalizar Conclusão" em curso, com o número do processo e o endereço dos autos para voltar; o nome do sentenciado e o da mãe, lidos da capa, para a Pesquisa de Sentenciado do botão "Pesquisar processos" — apagados assim que a janela da pesquisa os usa, ou em um minuto; o passo do "Salvar e assinar" em curso — só o nome do passo e a hora, sem o texto do documento — e se o editor veio de uma minuta; e o cadastro de CPF a abrir na Parte do
+a ficha do BNMP a abrir depois do login; o tipo de perfil reconhecido no cabeçalho, quando é de advocacia ou da Defensoria; o cumprimento para expedir que se pediu para analisar ou remover — número do processo, o nome do item na capa, em que passo está e o endereço dos autos para voltar; o tipo de cumprimento escolhido no menu Ordenar Cumprimentos, até a janela abrir; o passo do "Finalizar Conclusão" em curso, com o número do processo e o endereço dos autos para voltar; o nome do sentenciado e o da mãe, lidos da capa, para a Pesquisa de Sentenciado do botão "Pesquisar processos" — apagados assim que a janela da pesquisa os usa, ou em um minuto; o passo do "Salvar e assinar" em curso — só o nome do passo e a hora, sem o texto do documento — e se o editor veio de uma minuta; e o cadastro de CPF a abrir na Parte do
 Processo, com a aba de onde se saiu e se o CPF já foi confirmado — para voltar
 aos autos depois.
 
@@ -499,7 +529,7 @@ nesta versão.
 
 ## Quem tem acesso
 
-Só você, no seu navegador. O autor da extensão não recebe, não vê e não tem
+Só você, no seu navegador. A autora da extensão não recebe, não vê e não tem
 como ver nenhum desses dados.
 
 ## Como apagar
