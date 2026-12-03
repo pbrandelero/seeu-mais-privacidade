@@ -1,6 +1,6 @@
 # Política de Privacidade — SEEU+
 
-*Última atualização: 1º de dezembro de 2026 · versão 1.5.12 (Chrome e Firefox)*
+*Última atualização: 2 de dezembro de 2026 · versão 1.5.13 (Chrome e Firefox)*
 
 O SEEU+ é uma extensão de navegador — para Chrome (e Edge) e para
 Firefox — que acrescenta atalhos e leituras automáticas sobre sistemas que você já acessa com o seu próprio login: SEEU,
@@ -150,6 +150,11 @@ Estas ações acontecem sem você pedir, e todas dentro dos sistemas oficiais:
   daquele lembrete** no SEEU — o mesmo endereço do link do assunto, só para
   leitura — e mostra o texto dele numa dica. Nada é clicado; o texto fica só
   na memória da página, por dois minutos, e não é gravado;
+- parando o mouse em "Há N pendências de análise de juntada", ela **lê a
+  Análise de Juntadas** do processo — o mesmo endereço do link, só para
+  leitura — e mostra numa dica quais são: o movimento, a data e quem juntou.
+  Nada é marcado nem dispensado; a lista fica só na memória da página, por
+  dois minutos, e não é gravada;
 - na lista de peças do BNMP, **troca o tamanho da página para o maior** que a
   própria tela oferece (hoje, 50 por página), quando há mais peças do que
   cabem na página — e refaz, até três vezes, se o BNMP a devolver ao padrão
@@ -445,7 +450,7 @@ máquina:
 | Local de prisão lido no SIPE, com a data da leitura e como foi identificado (CPF, RJI ou escolha sua, pelo botão "É esta pessoa") | Mostrar na capa sem consultar de novo |
 | Consulta pendente ao BNMP (processo, CPF ou RJI, e o nome da parte) | Levar a busca até a janela do BNMP e conferir, na ficha aberta, se é a pessoa certa; apagada assim que usada. O nome só aparece na mensagem que avisa quando a ficha é de outra pessoa |
 | Os seis últimos passos da busca da ficha no BNMP — hora, tela e o que aconteceu (filtrou, achou a pessoa, abriu a ficha, conferiu) | A janela do BNMP não tem o ícone da extensão; é assim que o Diagnóstico, tirado no SEEU, sabe onde a busca parou. Não contém CPF, nome nem outro dado da pessoa |
-| Posição e tamanho das janelas auxiliares | Reabrir onde você deixou |
+| Posição e tamanho das janelas auxiliares, e se estavam maximizadas | Reabrir onde você deixou |
 | O número interno (do navegador) da janela do Navegar e da janela dos documentos — em `chrome.storage.session`, que se apaga ao fechar o navegador | Pôr o PDF seguinte numa aba da mesma janela, e manter no mesmo monitor o PDF clicado dentro dela; não é dado de processo |
 | Onde abrem o Navegar e os PDFs — como o SEEU faz, numa aba nova, num dos monitores ou o automático —, escolhido na pergunta do primeiro clique ou no ícone | Abrir sempre do mesmo jeito, sem perguntar de novo |
 | Se a consulta automática do Status BNMP está parada, e desde quando | Não insistir numa consulta que abre a página do BNMP |
