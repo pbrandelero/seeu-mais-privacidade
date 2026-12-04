@@ -1,10 +1,10 @@
 # Política de Privacidade — SEEU+
 
-*Última atualização: 2 de dezembro de 2026 · versão 1.5.13 (Chrome e Firefox)*
+*Última atualização: 4 de dezembro de 2026 · versão 1.5.14 (Chrome, Edge e Firefox)*
 
-O SEEU+ é uma extensão de navegador — para Chrome (e Edge) e para
-Firefox — que acrescenta atalhos e leituras automáticas sobre sistemas que você já acessa com o seu próprio login: SEEU,
-BNMP 3.0 e SIPE.
+O SEEU+ é uma extensão de navegador — para Chrome (e Edge) e para Firefox — que
+acrescenta atalhos e leituras automáticas sobre sistemas que você já acessa, na
+sessão que você abriu: SEEU, BNMP 3.0 e SIPE.
 
 ## Resumo
 
@@ -12,6 +12,12 @@ BNMP 3.0 e SIPE.
 sistemas oficiais e não envia dado nenhum para lugar nenhum.** Não há
 telemetria, não há analytics, não há conta a criar, não há terceiros
 envolvidos. Tudo o que ela faz acontece dentro do seu navegador.
+
+Aos **sistemas oficiais** ela faz requisições, com a sua sessão, como as que
+os seus cliques fariam: carrega páginas do SEEU numa cópia fora da tela, envia
+os formulários do próprio sistema, aciona os controles da página e, em dois
+casos, pede uma tela do SEEU só para ler (o texto de um lembrete e a lista de
+juntadas pendentes). O que cada uma lê ou altera está descrito abaixo.
 
 ## O que ela lê
 
@@ -143,9 +149,15 @@ Estas ações acontecem sem você pedir, e todas dentro dos sistemas oficiais:
   extensão, e não pelo endereço;
 - dentro dessa janela do SIPE — e só dentro dela —, ela aciona o botão
   **Compartilhar localização**, que o SIPE passou a exigir antes de deixar
-  consultar. A extensão **não responde** ao pedido de permissão do navegador:
-  esse é seu, e é ele que decide se a sua localização é compartilhada. Abrindo
-  o SIPE numa aba comum, ela não toca nesse botão;
+  consultar. **Quem autoriza é você, no pedido do próprio navegador**: a
+  extensão não responde a ele, não lê a sua localização, não a guarda e não
+  informa outra no lugar. Permitindo, a localização vai do navegador para o
+  SIPE, como na consulta feita à mão. Se você já permitiu antes e o navegador
+  guardou a resposta, ele não pergunta de novo, e o clique basta para o SIPE
+  recebê-la; para voltar atrás, retire a permissão no ícone ao lado do endereço
+  do SIPE. Abrindo o SIPE numa aba comum, ela não toca nesse botão, e o recurso
+  ("SIPE: passar a tela de localização") pode ser desligado no ícone da
+  extensão;
 - parando o mouse no assunto de um lembrete da capa, ela **abre a tela
   daquele lembrete** no SEEU — o mesmo endereço do link do assunto, só para
   leitura — e mostra o texto dele numa dica. Nada é clicado; o texto fica só
@@ -165,9 +177,14 @@ Nenhuma dessas ações altera dado nos sistemas.
 
 ## O que ela altera, e só quando você pede
 
-Onze caminhos da extensão terminam em tela de alteração. Todos começam num
-clique seu, e todos param antes da decisão — com duas exceções, ditas abaixo
-com todas as letras.
+São dois grupos: os **caminhos que param antes da decisão**, em que quem salva,
+assina ou confirma é você, e as **treze ações que gravam**, listadas e
+descritas em seguida, com todas as letras.
+
+### Os caminhos que param antes da decisão
+
+Todos começam num clique seu. Em dois deles — o endereço novo e a Defensoria —
+há um passo seguinte que grava, e ele está na lista das treze (a 8 e a 2).
 
 - **juntar a situação carcerária (RESPE)**: a extensão abre a aba, escolhe o
   relatório e espera o servidor gerá-lo. E **para com o relatório aberto na
@@ -188,8 +205,8 @@ com todas as letras.
   nascimento abre a ficha da parte numa janela sobre a capa, aperta o
   "Alterar" do endereço e o "Novo Endereço" — e **para no cadastro em
   branco**. Preencher e salvar são com você; depois do seu Salvar, a
-  extensão seleciona o endereço novo como o atual — é a oitava exceção,
-  logo abaixo;
+  extensão seleciona o endereço novo como o atual — é a ação 8, logo
+  abaixo;
 - **redistribuir**: abre a redistribuição, dispensa sozinha o arquivo da tela
   do relatório — que não tem arquivo nenhum a juntar — e **para na tela das
   opções**, em branco. Comarca, competência, tipo e motivo são escolha sua, e
@@ -205,13 +222,13 @@ com todas as letras.
   item abre o item e aperta Remover. **Quem decide é você**: o próprio SEEU
   pergunta se você confirma a remoção, e é a única pergunta — a extensão não
   responde a ela;
-- **remover um cumprimento para expedir**: na capa, a lixeira ao lado de cada
-  item de "Cumprimentos para Expedir" abre a tela daquele cumprimento e
-  aperta Remover. **Quem decide é você**: o próprio SEEU pergunta "Deseja
-  realmente remover?", e é a única pergunta — a extensão não responde a ela.
-  Antes de apertar, ela confere que a tela é de um cumprimento deste
-  processo. Confirmada, ela volta ao processo; recusada, nada é removido e
-  ela também volta;
+- **remover um cumprimento para expedir, uma intimação pendente de expedição
+  ou uma carta precatória aguardando expedição**: na capa, a lixeira ao lado do
+  item abre a tela dele e aperta Remover. **Quem decide é você**: o próprio
+  SEEU pergunta "Deseja realmente remover?" (na intimação, com outras
+  palavras), e é a única pergunta — a extensão não responde a ela. Antes de
+  apertar, ela confere que a tela é deste processo. Confirmada, ela volta ao
+  processo; recusada, nada é removido e ela também volta;
 - **dispensar as juntadas pendentes de análise**: abre a tela de Análise de
   Juntadas e **marca as juntadas deste processo** — só as dele: uma linha que se
   declara de outro processo não é marcada, e você é avisado. Ela aperta
@@ -228,17 +245,43 @@ com todas as letras.
 - **habilitar ou desabilitar a Defensoria**: pelo atalho da capa, leva você
   até a tela do SEEU que pergunta, e para ali. Quem marca e salva é você. A
   única vez em que ela mesma habilita é depois de você remover o último
-  advogado — é a segunda exceção, logo abaixo.
+  advogado — é a ação 2, logo abaixo;
+- **cadastrar o CPF da parte**, quando o SEEU diz que não há: abre a Parte do
+  Processo, aperta "Cadastrar CPF" e **para no formulário**. Digitar e
+  confirmar são com você; confirmado, ela volta aos autos;
+- **cadastrar um incidente pendente**: abre a aba dos incidentes, marca o tipo
+  que você escolheu e aperta "Novo Incidente" — e **para no formulário**;
+- **abrir uma ação da movimentação** (enviar concluso, intimar partes, realizar
+  remessa e as demais do menu): vai à movimentação, abre o menu e aciona o item
+  que você escolheu — e **para na tela da ação**;
+- **desativar um lembrete**: a lixeira ao lado dele abre a tela do lembrete, e
+  **para ali**. Quem aperta "Desativar" e confirma é você; desativado, ela
+  volta ao processo.
 
-**As exceções são doze: duas habilitam representação, a terceira troca o
-assunto principal, a quarta salva o processo sem mudar nada, a quinta leva
-um documento até a assinatura, a sexta finaliza a conclusão retornada, a
-sétima cria ou adia um lembrete, a oitava seleciona como atual o endereço
-que você acabou de cadastrar, a nona salva a Observação do processo que
-você escreveu, a décima troca o juiz da execução, a décima primeira inclui
-ou remove um assunto secundário, a décima segunda troca o nível de sigilo
-do processo e a décima terceira bloqueia ou desbloqueia, de uma vez, os
-processos de uma lista com cadeado.**
+### As treze ações que gravam
+
+A lista é a mesma do documento técnico da extensão, com a mesma numeração.
+
+| Nº | Ação | O que a dispara | Onde grava |
+|---|---|---|---|
+| 1 | Habilitar na parte executada o advogado escolhido | A sua escolha do advogado, na "Seleção de Advogado" do SEEU | Na tela, à vista |
+| 2 | Habilitar a Defensoria quando o último advogado sai | Você remover o último advogado e fechar a janela | Na tela, à vista, com aviso |
+| 3 | Trocar o assunto principal | A sua escolha no botão "trocar" | Cópia fora da tela |
+| 4 | Salvar o processo sem mudar campo nenhum, para o SEEU refazer o cálculo | O botão "Recarregar" | Cópia fora da tela |
+| 5 | Levar um documento até a janela do código de assinatura, sem assinar | Os botões "Salvar e assinar", "Continuar e salvar", "Salvar e concluir" e "Concluir e assinar"; ou a preferência que escolhe um arquivo e o envia | Na tela, à vista |
+| 6 | Finalizar a conclusão retornada | O botão "Finalizar Conclusão" e a sua resposta à pergunta que a extensão faz antes | Na tela, à vista |
+| 7 | Criar ou adiar um lembrete | "Criar", no modelo escolhido; ou "Salvar", no calendário | Cópia fora da tela |
+| 8 | Selecionar como atual o endereço recém-cadastrado | O "Salvar" do endereço, apertado por você | Na janela, à vista |
+| 9 | Salvar a Observação do processo | O "Salvar" do painel | Cópia fora da tela |
+| 10 | Trocar o juiz da execução | A sua escolha na lista | Cópia fora da tela |
+| 11 | Incluir ou remover assunto secundário | "+ incluir" e a sua escolha; ou a lixeira e o "Sim" | Cópia fora da tela |
+| 12 | Trocar o nível de sigilo | A sua escolha do nível e, ao diminuir, a resposta à pergunta sobre os documentos | Cópia fora da tela |
+| 13 | Bloquear ou desbloquear os processos de uma lista com cadeado | Os botões no alto da coluna do cadeado | Na tela, um cadeado de cada vez |
+
+As ações 1, 2 e 8 não têm botão próprio: são o passo seguinte a um ato seu. Sete
+delas (3, 4, 7, 9, 10, 11 e 12) gravam numa cópia da página fora da tela, e por
+isso conferem a resposta do SEEU antes de mostrar o resultado. Cada uma, por
+inteiro:
 
 A primeira é a **habilitação de advogado**. Depois que VOCÊ escolhe o advogado
 na tela "Seleção de Advogado", a extensão marca a caixa da parte executada e
@@ -254,7 +297,7 @@ advogado, ou mais de uma parte executada, ela não marca nada e diz por quê.
 
 As duas foram pedidas assim por quem usa, e o critério que as sustenta é o
 mesmo: **se desfazem na mesma tela**, desmarcando e salvando. E as duas
-acontecem na tela, à vista — nada é gravado em segundo plano. Cada uma pode
+acontecem na tela, à vista — nenhuma grava em segundo plano. Cada uma pode
 ser desligada sozinha no ícone da extensão; desligada, a tela fica pronta e
 a decisão fica com você.
 
@@ -333,7 +376,7 @@ lembrete aparece no quadro, de onde se desativa como qualquer outro. O texto
 do modelo entra como texto, nunca como marcação. "Lembrete em branco" leva à
 tela do SEEU, como sem a extensão, e o recurso pode ser desligado no ícone.
 
-Na mesma exceção, o **adiar lembrete**: ao lado de cada lembrete da capa, o
+Na mesma ação, o **adiar lembrete**: ao lado de cada lembrete da capa, o
 calendário. Quando VOCÊ escolhe a data — e, se quiser, muda o assunto — e
 aperta Salvar, a extensão abre o lembrete **numa cópia fora da tela**, aperta
 Alterar, troca a data de ativação e, se você o mudou, o assunto, e aperta
@@ -399,8 +442,9 @@ próprio SEEU — aplicar o nível apenas aos autos (a resposta recomendada)
 ou replicá-lo também para os documentos dos autos — e só grava depois da
 sua resposta. Nos dois casos confere, na página devolvida, o nível que
 ficou, e só então muda a capa. **É gravação feita fora da tela.** Nada é
-guardado. Desfaz-se escolhendo o nível anterior. O recurso pode ser
-desligado no ícone da extensão.
+guardado. Desfaz-se escolhendo o nível anterior; o que você tiver mandado
+replicar para os documentos não volta junto, e se ajusta no SEEU. O recurso
+pode ser desligado no ícone da extensão.
 
 A décima terceira é o **bloquear e desbloquear todos**, nas listas do SEEU
 que têm o cadeado (Análise de Juntadas, Retorno da Conclusão e as demais).
@@ -412,21 +456,20 @@ SEEU. O bloqueio feito por outra pessoa nunca é tocado. Desfaz-se com o
 outro botão. Nada é guardado. O recurso pode ser desligado no ícone da
 extensão.
 
-O **preenchimento da decisão do incidente** não é exceção: no formulário
+### O que só preenche ou abre
+
+O **preenchimento da decisão do incidente** não grava: no formulário
 do incidente, com "Concedido Juiz" em Sim ou Não, a extensão põe a data de
 hoje na Data de Decisão e escolhe na lista o juiz da execução — só em campo
 vazio, e o juiz só se a leitura da capa estiver em dia — e **para ali**.
 Quem confere e salva é você.
 
-O menu **Ordenar Cumprimentos**, na barra dos autos, não é exceção: ele
+O menu **Ordenar Cumprimentos**, na barra dos autos, também não: ele
 abre o Ordenar Cumprimentos do SEEU com o tipo que você escolheu já no
 seletor e "Necessita Retorno" marcado "Não" — só quando nenhuma das duas
 opções veio marcada —, e **para ali**. O resto do formulário e o "Ordenar"
 são seus. O mesmo vale para o **Arquivar Processo** do menu das ações da
 movimentação: a extensão abre a ação, e quem arquiva é você.
-
-Desativar um lembrete também altera, e continua acontecendo só quando você
-aperta o botão.
 
 ## O que ela guarda, onde e por quê
 
@@ -539,7 +582,8 @@ Firefox não são usadas nesta versão.
 No **Chrome**, da Chrome Web Store, pelo próprio Chrome.
 
 No **Firefox**, o pacote é assinado pela Mozilla e publicado em
-`pbrandelero.github.io/seeu-mais-firefox`. O próprio Firefox consulta ali,
+`pbrandelero.github.io/seeu-mais-firefox`, um repositório público do GitHub, em
+conta pessoal da autora. O próprio Firefox consulta ali,
 cerca de uma vez por dia, um arquivo com a lista de versões e, havendo
 versão nova, baixa o pacote — como faz com as extensões da loja dele. Quem
 consulta é o navegador, não a extensão, e a consulta não leva dado de
@@ -566,4 +610,5 @@ página é atualizada antes, e a data no topo muda junto.
 
 ## Contato
 
-pbrandelero@gmail.com
+Patricia Regina Brandelero, servidora da CPE — TJRO:
+patriciarb@tjro.jus.br (funcional) ou pbrandelero@gmail.com
